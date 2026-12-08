@@ -11,6 +11,7 @@ Aplicação web para ver e gerir as tarefas dos membros da IJE, feita para o des
 - Criar uma tarefa nova num pop-up com validação.
 - Mudar o estado de uma tarefa diretamente no cartão.
 - Adaptada ao telemóvel.
+- Painel do projeto: progresso geral e por departamento, tarefas atrasadas e selo "Concluído" (por equipa, sem rankings individuais).
 
 ## Como correr
 1. `git clone https://github.com/joaocguerra0/ije-tarefas.git`
