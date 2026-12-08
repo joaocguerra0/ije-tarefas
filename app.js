@@ -65,7 +65,11 @@ function mostrarTarefas(tarefas) {
         <p class="depto">${esc(t.departamento)}</p>
         <p>👤 ${esc(t.responsavel)}</p>
         <p class="${atrasada ? 'aviso' : ''}">📅 ${formatarData(t.prazo)} · ${prazoTxt}</p>
-        <span class="estado estado-${t.estado}">${NOMES_ESTADO[t.estado]}</span>
+          <select class="estado estado-${t.estado}" data-id="${t.id}" aria-label="Mudar estado">
+          <option value="a-fazer" ${t.estado === 'a-fazer' ? 'selected' : ''}>A fazer</option>
+          <option value="em-curso" ${t.estado === 'em-curso' ? 'selected' : ''}>Em curso</option>
+          <option value="feito" ${t.estado === 'feito' ? 'selected' : ''}>Feito</option>
+        </select>
       </article>`;
   }).join('');
 }
@@ -89,6 +93,27 @@ function aplicarFiltros() {
 
 filtroDepartamento.addEventListener('change', aplicarFiltros);
 filtroEstado.addEventListener('change', aplicarFiltros);
+
+// Mudar o estado de uma tarefa
+document.getElementById('lista').addEventListener('change', async (evento) => {
+  const select = evento.target;
+  if (!select.matches('select.estado')) return;   // só nos interessam os selects de estado
+
+  const id = Number(select.dataset.id);
+  const novoEstado = select.value;
+
+  const { error } = await db.from('tarefas').update({ estado: novoEstado }).eq('id', id);
+
+  if (error) {
+    alert('Não foi possível mudar o estado: ' + error.message);
+    aplicarFiltros();   // volta a desenhar com o estado antigo
+    return;
+  }
+
+  const tarefa = todasAsTarefas.find(t => t.id === id);  // atualizar a cópia local
+  tarefa.estado = novoEstado;
+  aplicarFiltros();                                       // e voltar a desenhar
+});
 
 //  Arrancar a app
 async function iniciar() {

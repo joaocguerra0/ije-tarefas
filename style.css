@@ -29,3 +29,4 @@ button { padding: .6rem 1rem; border: 0; border-radius: 8px; cursor: pointer; fo
 .estado-a-fazer  { background: #eee; }
 .estado-em-curso { background: #fff3cd; }
 .estado-feito    { background: #d4edda; }
+select.estado { border: 1px solid #ccc; cursor: pointer; }
