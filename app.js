@@ -10,11 +10,65 @@ async function carregarTarefas(){
 
 
     if(error){
-        console.error('Erro ao carregar tarefas:', error.menssage);
+        console.error('Erro ao carregar tarefas:', error.message);
         return[];
 
     }
     return data;
     
 }
-carregarTarefas().then(tarefas => console.table (tarefas));
+const NOMES_ESTADO = { 'a-fazer': 'A fazer', 'em-curso': 'Em curso', 'feito': 'Feito' };
+
+// Funções de ajuda
+function esc(texto) {               // impede que texto escrito por alguém vire código HTML
+  const div = document.createElement('div');
+  div.textContent = texto ?? '';
+  return div.innerHTML;
+}
+
+function formatarData(prazo) {      // '2026-12-10' -> '10/12/2026'
+  return new Date(prazo + 'T00:00:00').toLocaleDateString('pt-PT');
+}
+
+function diasAtePrazo(prazo) {      // número negativo = o prazo já passou
+  const hoje = new Date();
+  hoje.setHours(0, 0, 0, 0);
+  const dataPrazo = new Date(prazo + 'T00:00:00');
+  return Math.round((dataPrazo - hoje) / 86400000); // 86400000 ms = 1 dia
+}
+
+function textoPrazo(dias) {
+  if (dias === 0) return 'termina hoje';
+  if (dias === 1) return 'falta 1 dia';
+  if (dias > 1) return `faltam ${dias} dias`;
+  if (dias === -1) return 'atrasada há 1 dia';
+  return `atrasada há ${-dias} dias`;
+}
+
+// Desenhar os cartões na página
+function mostrarTarefas(tarefas) {
+  const lista = document.getElementById('lista');
+
+  if (tarefas.length === 0) {
+    lista.innerHTML = '<p>Não há tarefas.</p>';
+    return;
+  }
+
+  lista.innerHTML = tarefas.map(t => {
+    const dias = diasAtePrazo(t.prazo);
+    const atrasada = dias < 0 && t.estado !== 'feito';
+    const prazoTxt = t.estado === 'feito' ? 'concluída' : textoPrazo(dias);
+
+    return `
+      <article class="cartao ${atrasada ? 'atrasada' : ''}">
+        <h2>${esc(t.titulo)}</h2>
+        <p class="depto">${esc(t.departamento)}</p>
+        <p>👤 ${esc(t.responsavel)}</p>
+        <p class="${atrasada ? 'aviso' : ''}">📅 ${formatarData(t.prazo)} · ${prazoTxt}</p>
+        <span class="estado estado-${t.estado}">${NOMES_ESTADO[t.estado]}</span>
+      </article>`;
+  }).join('');
+}
+
+// Start app
+carregarTarefas().then(mostrarTarefas);

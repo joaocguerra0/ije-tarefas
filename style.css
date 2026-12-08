@@ -1,0 +1,31 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background: #f4f5f7; color: #222; }
+
+header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1rem; background: #8b1a1a; color: white;
+}
+header h1 { margin: 0; font-size: 1.4rem; }
+button { padding: .6rem 1rem; border: 0; border-radius: 8px; cursor: pointer; font-size: 1rem; }
+
+.filtros { display: flex; flex-wrap: wrap; gap: .5rem; padding: 1rem; }
+.filtros select { padding: .5rem; border-radius: 8px; font-size: 1rem; }
+
+#lista {
+  display: grid; gap: 1rem; padding: 0 1rem 2rem;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+}
+.cartao {
+  background: white; border-radius: 12px; padding: 1rem;
+  border-left: 6px solid #ccc; box-shadow: 0 1px 3px rgb(0 0 0 / .1);
+}
+.cartao h2 { margin: 0 0 .5rem; font-size: 1.1rem; }
+.cartao p { margin: .25rem 0; }
+.depto { font-size: .85rem; color: #666; }
+.cartao.atrasada { border-left-color: #d32f2f; }
+.aviso { color: #d32f2f; font-weight: bold; }
+
+.estado { display: inline-block; margin-top: .5rem; padding: .2rem .6rem; border-radius: 999px; font-size: .85rem; }
+.estado-a-fazer  { background: #eee; }
+.estado-em-curso { background: #fff3cd; }
+.estado-feito    { background: #d4edda; }
