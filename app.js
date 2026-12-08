@@ -70,5 +70,29 @@ function mostrarTarefas(tarefas) {
   }).join('');
 }
 
-// Start app
-carregarTarefas().then(mostrarTarefas);
+//  Filtros (funcionam em conjunto)
+let todasAsTarefas = [];
+
+const filtroDepartamento = document.getElementById('filtro-departamento');
+const filtroEstado = document.getElementById('filtro-estado');
+
+function aplicarFiltros() {
+  const depto = filtroDepartamento.value;   // '' quer dizer "Todos"
+  const estado = filtroEstado.value;
+
+  const filtradas = todasAsTarefas.filter(t =>
+    (depto === '' || t.departamento === depto) &&
+    (estado === '' || t.estado === estado)
+  );
+  mostrarTarefas(filtradas);
+}
+
+filtroDepartamento.addEventListener('change', aplicarFiltros);
+filtroEstado.addEventListener('change', aplicarFiltros);
+
+//  Arrancar a app
+async function iniciar() {
+  todasAsTarefas = await carregarTarefas();
+  aplicarFiltros();
+}
+iniciar();
