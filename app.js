@@ -44,6 +44,9 @@ function textoPrazo(dias) {
   if (dias === -1) return 'atrasada há 1 dia';
   return `atrasada há ${-dias} dias`;
 }
+function estaAtrasada(t) {
+  return diasAtePrazo(t.prazo) < 0 && t.estado !== 'feito';
+}
 
 // Desenhar os cartões na página
 function mostrarTarefas(tarefas) {
@@ -56,7 +59,7 @@ function mostrarTarefas(tarefas) {
 
   lista.innerHTML = tarefas.map(t => {
     const dias = diasAtePrazo(t.prazo);
-    const atrasada = dias < 0 && t.estado !== 'feito';
+    const atrasada = estaAtrasada(t);
     const prazoTxt = t.estado === 'feito' ? 'concluída' : textoPrazo(dias);
 
     return `
@@ -89,6 +92,7 @@ function aplicarFiltros() {
     (estado === '' || t.estado === estado)
   );
   mostrarTarefas(filtradas);
+  mostrarPainel();
 }
 
 filtroDepartamento.addEventListener('change', aplicarFiltros);
@@ -157,6 +161,38 @@ form.addEventListener('submit', async (evento) => {
   aplicarFiltros();
   dialogo.close();
 });
+
+// Painel do projeto: progresso por equipa, sem rankings individuais
+const DEPARTAMENTOS = ['Técnico e Desenvolvimento', 'Marketing e Design', 'Relações Externas', 'Recursos Humanos'];
+
+function percentagemFeitas(tarefas) {
+  if (tarefas.length === 0) return 0;
+  const feitas = tarefas.filter(t => t.estado === 'feito').length;
+  return Math.round(feitas / tarefas.length * 100);
+}
+
+function linhaPainel(nome, pct, concluido) {
+  return `
+    <div class="linha-painel">
+      <span>${nome} ${concluido ? '<span class="selo">🏆 Concluído</span>' : ''}</span>
+      <div class="barra"><div class="barra-cheia" style="width: ${pct}%"></div></div>
+      <span>${pct}%</span>
+    </div>`;
+}
+
+function mostrarPainel() {
+  let html = linhaPainel('<strong>Projeto todo</strong>', percentagemFeitas(todasAsTarefas), false);
+
+  for (const depto of DEPARTAMENTOS) {
+    const doDepto = todasAsTarefas.filter(t => t.departamento === depto);
+    const concluido = doDepto.length > 0 && doDepto.every(t => t.estado === 'feito');
+    html += linhaPainel(depto, percentagemFeitas(doDepto), concluido);
+  }
+
+  const atrasadas = todasAsTarefas.filter(estaAtrasada).length;
+  html += `<p class="${atrasadas > 0 ? 'aviso' : ''}">⚠ Tarefas atrasadas: ${atrasadas}</p>`;
+  document.getElementById('painel').innerHTML = html;
+}
 
 
 //  Arrancar a app

@@ -43,3 +43,11 @@ dialog input, dialog textarea, dialog select {
 .botoes { display: flex; justify-content: flex-end; gap: .5rem; }
 .principal { background: #8b1a1a; color: white; }
 .erro { color: #d32f2f; min-height: 1.2em; }
+
+/* Painel */
+.painel { background: white; margin: 1rem; padding: 1rem; border-radius: 12px; box-shadow: 0 1px 3px rgb(0 0 0 / .1); }
+.linha-painel { display: grid; grid-template-columns: 1fr 2fr 3rem; gap: .5rem; align-items: center; margin-bottom: .5rem; }
+.barra { background: #eee; border-radius: 999px; height: .8rem; overflow: hidden; }
+.barra-cheia { background: #2e7d32; height: 100%; }
+.selo { background: #fff3cd; border-radius: 999px; padding: 0 .4rem; font-size: .8rem; }
+.painel p { margin: .5rem 0 0; }
