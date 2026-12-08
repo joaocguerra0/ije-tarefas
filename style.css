@@ -30,3 +30,16 @@ button { padding: .6rem 1rem; border: 0; border-radius: 8px; cursor: pointer; fo
 .estado-em-curso { background: #fff3cd; }
 .estado-feito    { background: #d4edda; }
 select.estado { border: 1px solid #ccc; cursor: pointer; }
+
+/* Pop-up */
+dialog { border: 0; border-radius: 12px; padding: 1.5rem; width: min(480px, 92vw); }
+dialog::backdrop { background: rgb(0 0 0 / .5); }
+dialog h2 { margin-top: 0; }
+dialog label { display: block; margin-bottom: .8rem; font-weight: 600; }
+dialog input, dialog textarea, dialog select {
+  display: block; width: 100%; margin-top: .3rem; padding: .5rem;
+  font: inherit; border: 1px solid #ccc; border-radius: 8px;
+}
+.botoes { display: flex; justify-content: flex-end; gap: .5rem; }
+.principal { background: #8b1a1a; color: white; }
+.erro { color: #d32f2f; min-height: 1.2em; }

@@ -115,6 +115,50 @@ document.getElementById('lista').addEventListener('change', async (evento) => {
   aplicarFiltros();                                       // e voltar a desenhar
 });
 
+
+// Pop-up "Nova tarefa"
+const dialogo = document.getElementById('dialogo-tarefa');
+const form = document.getElementById('form-tarefa');
+const erroForm = document.getElementById('erro-form');
+
+document.getElementById('btn-nova').addEventListener('click', () => {
+  form.reset();              // limpar o que lá estava
+  erroForm.textContent = '';
+  dialogo.showModal();       // abrir como pop-up (fundo escuro, Esc fecha)
+});
+
+document.getElementById('btn-cancelar').addEventListener('click', () => dialogo.close());
+
+form.addEventListener('submit', async (evento) => {
+  evento.preventDefault();   // o formulário não recarrega a página
+
+  // Lê todos os campos com "name" para um objeto: { titulo: '...', prazo: '...', ... }
+  const dados = Object.fromEntries(new FormData(form));
+  dados.titulo = dados.titulo.trim();
+  dados.responsavel = dados.responsavel.trim();
+  dados.descricao = dados.descricao.trim() || null;   // vazio -> null
+
+  if (!dados.titulo || !dados.responsavel) {
+    erroForm.textContent = 'Título e responsável não podem estar vazios.';
+    return;
+  }
+  if (diasAtePrazo(dados.prazo) < 0) {
+    erroForm.textContent = 'O prazo não pode ser no passado.';
+    return;
+  }
+
+  const { error } = await db.from('tarefas').insert(dados);
+  if (error) {
+    erroForm.textContent = 'Erro ao guardar: ' + error.message;
+    return;
+  }
+
+  todasAsTarefas = await carregarTarefas();   // recarregar, já ordenado por prazo
+  aplicarFiltros();
+  dialogo.close();
+});
+
+
 //  Arrancar a app
 async function iniciar() {
   todasAsTarefas = await carregarTarefas();

@@ -30,6 +30,40 @@
 
   <main id="lista">A carregar…</main>
 
+
+    <dialog id="dialogo-tarefa">
+    <form id="form-tarefa">
+      <h2>Nova tarefa</h2>
+      <label>Título * <input name="titulo" required maxlength="100"></label>
+      <label>Descrição <textarea name="descricao" rows="3"></textarea></label>
+      <label>Departamento *
+        <select name="departamento" required>
+          <option value="">Escolhe…</option>
+          <option>Técnico e Desenvolvimento</option>
+          <option>Marketing e Design</option>
+          <option>Relações Externas</option>
+          <option>Recursos Humanos</option>
+        </select>
+      </label>
+      <label>Responsável * <input name="responsavel" required maxlength="60"></label>
+      <label>Prazo * <input name="prazo" type="date" required></label>
+      <label>Prioridade
+        <select name="prioridade">
+          <option value="alta">Alta</option>
+          <option value="media" selected>Média</option>
+          <option value="baixa">Baixa</option>
+        </select>
+      </label>
+      <p id="erro-form" class="erro"></p>
+      <div class="botoes">
+        <button type="button" id="btn-cancelar">Cancelar</button>
+        <button type="submit" class="principal">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+
+  
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="app.js"></script>
     </body>
