@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>TAREFAS IJE</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <header>
+    <h1>Tarefas IJE</h1>
+    <button id="btn-nova">+ Nova tarefa</button>
+  </header>
+
+  <section class="filtros">
+    <select id="filtro-departamento" aria-label="Filtrar por departamento">
+      <option value="">Todos os departamentos</option>
+      <option>Técnico e Desenvolvimento</option>
+      <option>Marketing e Design</option>
+      <option>Relações Externas</option>
+      <option>Recursos Humanos</option>
+    </select>
+    <select id="filtro-estado" aria-label="Filtrar por estado">
+      <option value="">Todos os estados</option>
+      <option value="a-fazer">A fazer</option>
+      <option value="em-curso">Em curso</option>
+      <option value="feito">Feito</option>
+    </select>
+  </section>
+
+  <main id="lista">A carregar…</main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js"></script>
+    </body>
+</html>
